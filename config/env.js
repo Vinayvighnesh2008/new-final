@@ -3,10 +3,18 @@ const path = require('path');
 
 dotenv.config({ path: path.resolve(__dirname, '..', '.env') });
 
+const mongoUri = (process.env.MONGODB_URI || '').trim();
+
+console.log('MongoDB URI configured:', Boolean(mongoUri));
+console.log(
+  'MongoDB URI format valid:',
+  /^mongodb(\+srv)?:\/\//.test(mongoUri)
+);
+
 const config = {
   port: Number(process.env.PORT) || 5000,
   nodeEnv: process.env.NODE_ENV || 'development',
-  mongoUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/pulseworks_ai',
+  mongoUri,
   jwtSecret: process.env.JWT_SECRET || 'dev_only_fallback_secret_change_in_production',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
